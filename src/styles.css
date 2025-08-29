@@ -1,0 +1,145 @@
+:root {
+  --base: #0b0f17;
+  --ink: #e6f0ff;
+  --neon: #59f3ff;
+  --accent: #9b87f5;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Inter, system-ui, Segoe UI, Roboto;
+  background: var(--base);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* small helpers */
+.tilt {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #070a10;
+  z-index: 9999;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#preloader .label {
+  color: rgba(230, 240, 255, 0.8);
+  letter-spacing: 0.2em;
+  font-weight: 600;
+}
+
+/* core layout */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: linear-gradient(180deg, rgba(11, 15, 23, 0.72), transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+section {
+  padding: 80px 0;
+}
+
+/* hero canvas covers full hero */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* small responsive adjustments */
+@media (max-width: 640px) {
+  .max-w-7xl {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 8, 0.6);
+  backdrop-filter: blur(6px);
+  z-index: 90;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-card {
+  width: min(920px, 92vw);
+  border-radius: 16px;
+  background: #071019;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* contact floating */
+.float-input {
+  position: relative;
+}
+
+.float-input input,
+.float-input textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.float-input label {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  color: rgba(230, 240, 255, 0.7);
+  pointer-events: none;
+  transition: 0.18s;
+}
+
+.float-input input:focus + label,
+.float-input textarea:focus + label,
+.float-input input:not(:placeholder-shown) + label,
+.float-input textarea:not(:placeholder-shown) + label {
+  top: -10px;
+  font-size: 0.72rem;
+  color: var(--neon);
+}
+
+/* tiny back-to-top */
+#toTop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 70;
+  display: none;
+}
+
+#toTop.show {
+  display: block;
+}
